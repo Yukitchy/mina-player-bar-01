@@ -1,0 +1,34 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>再生バー案2 校閲ゲラに寄せた紙の帯</title>
+<meta property="og:title" content="公開待ちコックピット 再生バー案2「校閲ゲラに寄せた紙の帯」"><meta property="og:description" content="章立て表示の本文に重ねた下部固定の再生バー。押して試せる実物モック。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://yukitchy.github.io/mina-player-bar-01/2/"><meta property="og:image" content="https://yukitchy.github.io/mina-player-bar-01/shots/2-pc.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111'/%3E%3Cpath d='M5 3.5v9l7.5-4.5z' fill='%233F6E1E'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../base.css">
+<style>
+.pbar{left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--ink)}
+.b2{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;max-width:1400px;margin:0 auto;padding:12px 32px 14px}
+.tp2{display:flex;border:1px solid var(--ink)}
+.tp2 button{width:40px;height:40px;display:grid;place-items:center;font-size:15px}.tp2 button+button{border-left:1px solid var(--ink)}
+.tp2 button:hover{background:var(--bg)}.tp2 [data-a=play]{background:var(--ink);color:#fff;width:48px;font-size:17px}.tp2 [data-a=play]:hover{background:var(--g)}
+.hd2{display:flex;align-items:baseline;gap:12px;font-size:13px;margin-bottom:4px}
+.hd2 .no{font:700 12px "Inter Tight";border:1px solid var(--ink);padding:0 5px;line-height:18px}
+.hd2 .c{font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd2 .tm{margin-left:auto;flex:none;color:var(--gr)}.hd2 .tm b{color:var(--ink)}
+.sk2{height:22px}
+.sk2 [data-segs]{position:absolute;inset:0}
+.sk2 .sg{position:absolute;top:0;bottom:0;border-left:1px solid var(--ink);font:600 12px/1 "Inter Tight";color:var(--gr)}
+.sk2 .sg span{position:absolute;left:3px;top:1px}.sk2 .sg.on span{color:var(--ink)}
+.sk2 .base{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink)}
+.sk2 [data-fill]{position:absolute;left:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 4px)}
+.sk2 [data-popis] .pp{bottom:1px;width:2px;height:12px;background:var(--g)}
+.sk2 [data-thumb]{position:absolute;top:-4px;bottom:0;width:2px;margin-left:-1px;background:var(--g)}
+.sk2 [data-thumb]::before{content:"";position:absolute;left:2px;top:0;width:9px;height:7px;background:var(--g)}
+.rt2{font:700 14px "Inter Tight";border:1px solid var(--ink);height:40px;min-width:56px;padding:0 10px}.rt2:hover{background:var(--ink);color:#fff}
+@media(max-width:760px){.b2{grid-template-columns:auto 1fr;gap:10px 12px;padding:10px 14px 12px}.b2>div:nth-child(2){grid-column:1/-1;order:-1}.rt2{justify-self:end}.tp2 button{width:44px;height:44px}}
+</style></head><body>
+<script>window.PAGE={no:2,name:'校閲ゲラに寄せた紙の帯',gap:0,how:[["再生", "黒い四角。左右の ◀ ▶ で前後の章へ"], ["移動", "目盛り帯を押す・引く。1〜7が章の頭、緑の針が今"], ["速度", "右端の「1×」を押すたびに 1→1.25→1.5→2→0.75"]]};
+window.Bar={html:()=>`<div class="b2"><div class="tp2"><button data-a="prev" aria-label="前の章へ">${I.prev}</button><button data-a="play">${I.pp}</button><button data-a="next" aria-label="次の章へ">${I.next}</button></div>
+<div><div class="hd2"><span class="no">章 <span data-v="chno"></span></span><span class="c" data-v="ch"></span><span class="tm"><b data-v="cur"></b> / <span data-v="dur"></span></span></div>
+<div class="sk2" data-seek aria-label="再生位置"><div data-segs></div><div class="base"></div><div data-fill></div><div data-popis></div><div data-thumb></div></div></div>
+<button class="rt2" data-a="rate" aria-label="再生速度"><span data-v="rate"></span></button></div>`};</script>
+<script src="../data.js"></script><script src="../player.js"></script></body></html>

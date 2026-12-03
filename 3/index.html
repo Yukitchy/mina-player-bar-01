@@ -1,0 +1,39 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>再生バー案3 章とポピまで載せたリッチ型</title>
+<meta property="og:title" content="公開待ちコックピット 再生バー案3「章とポピまで載せたリッチ型」"><meta property="og:description" content="章立て表示の本文に重ねた下部固定の再生バー。押して試せる実物モック。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://yukitchy.github.io/mina-player-bar-01/3/"><meta property="og:image" content="https://yukitchy.github.io/mina-player-bar-01/shots/3-pc.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111'/%3E%3Cpath d='M5 3.5v9l7.5-4.5z' fill='%233F6E1E'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../base.css">
+<style>
+.pbar{left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--ink);box-shadow:0 -8px 24px #0000000d}
+.b3{max-width:1400px;margin:0 auto;padding:10px 32px 12px}
+.sk3{height:34px;margin-top:10px}
+.sk3 [data-segs]{position:absolute;inset:0}
+.sk3 .sg{position:absolute;top:0;bottom:0;background:var(--bg);border-right:2px solid #fff;font:700 12px/34px "Inter Tight";color:var(--gr)}
+.sk3 .sg span{padding-left:8px}.sk3 .sg.on{background:var(--gl);color:var(--g)}
+.sk3 [data-fill]{position:absolute;left:0;bottom:0;height:4px;background:var(--ink)}
+.sk3 [data-popis] .pp{top:-10px;width:0;height:44px;border-left:2px solid var(--g)}
+.sk3 [data-popis] .pp::after{content:"";position:absolute;left:0;top:0;border:5px solid transparent;border-left:8px solid var(--g);border-right:0}
+.sk3 [data-thumb]{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--ink)}
+.sk3:hover [data-thumb],.sk3.drag [data-thumb]{width:5px;margin-left:-2.5px}
+.r3{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:center;margin-top:10px}
+.ch3{display:flex;flex-direction:column;line-height:1.45}
+.ch3 b{font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch3 b i{font-style:normal;color:var(--g);margin-right:8px}
+.ch3 small{font-size:12px;color:var(--gr);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp3{display:flex;align-items:center;gap:6px}
+.tp3 button{width:40px;height:40px;display:grid;place-items:center;font-size:18px;color:var(--ink)}.tp3 button:hover{color:var(--g)}
+.tp3 [data-a=play]{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;font-size:18px;margin:0 6px}.tp3 [data-a=play]:hover{background:var(--g);color:#fff}
+.rr3{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.tm3{font-size:13px;color:var(--gr);white-space:nowrap}.tm3 b{color:var(--ink);font-size:15px}
+.rt3{height:36px;padding:0 10px;border:1px solid var(--sm);font:700 13px "Inter Tight"}.rt3:hover{border-color:var(--ink)}
+.pp3{height:36px;padding:0 14px;background:var(--g);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;white-space:nowrap}.pp3:hover{background:#2f5516}.pp3 svg{font-size:14px}
+.pp3 kbd{font:600 12px "Inter Tight";border:1px solid #ffffff80;padding:0 4px;border-radius:3px}
+@media(max-width:1100px){.ch3 small{display:none}}
+@media(max-width:760px){.b3{padding:8px 14px 10px}.r3{grid-template-columns:1fr auto;gap:8px 10px}.ch3{grid-column:1/-1;order:-1}.tp3{gap:0}.tp3 [data-a=b15],.tp3 [data-a=f15]{display:none}.pp3 kbd,.tm3 span{display:none}.pp3{padding:0 10px}}
+</style></head><body>
+<script>window.PAGE={no:3,name:'章とポピまで載せたリッチ型',gap:0,how:[["移動", "上の章の帯を押す・引く。緑の旗がポピ"], ["章", "両端の ⏮ ⏭ で前後の章。±15秒もある"], ["ポピ", "右の「⚑ ここにポピ」か <kbd>P</kbd>。今の位置に入る（仮）"]]};
+window.Bar={html:()=>`<div class="b3"><div class="r3"><div class="ch3"><b><i data-v="chno"></i><span data-v="ch"></span></b><small>次の章: <span data-v="nx"></span></small></div>
+<div class="tp3"><button data-a="prev" aria-label="前の章へ">${I.prev}</button><button data-a="b15" aria-label="15秒戻る">${I.b15}</button><button data-a="play">${I.pp}</button><button data-a="f15" aria-label="15秒進む">${I.f15}</button><button data-a="next" aria-label="次の章へ">${I.next}</button></div>
+<div class="rr3"><span class="tm3"><b data-v="cur"></b><span> / </span><span data-v="dur"></span></span><button class="rt3" data-a="rate" aria-label="再生速度"><span data-v="rate"></span></button><button class="pp3" data-a="popi">${I.flag}ここにポピ <kbd>P</kbd></button></div></div>
+<div class="sk3" data-seek aria-label="再生位置"><div data-segs></div><div data-fill></div><div data-popis></div><div data-thumb></div></div></div>`};Bar.update=(S,c)=>{const n=EP.ch[c+1];document.querySelectorAll('[data-v=nx]').forEach(e=>e.textContent=n?n.title:'（最後の章）')};</script>
+<script src="../data.js"></script><script src="../player.js"></script></body></html>

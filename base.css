@@ -1,0 +1,39 @@
+/* 案9「校閲ゲラ型」の地（本番コックピットのCSSから章立て表示に要る所だけ写した）。各案は自分の<style>でバーだけ足す */
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#F7F5F3;--ink:#111;--ch:#222;--gr:#6A6559;--sm:#E2E2E2;--g:#3F6E1E;--gl:#E4EDD9;--y:#FFE228;--barh:64px}
+body{margin:0;background:var(--bg);color:var(--ch);font:15px/1.7 "Inter Tight","Noto Sans JP",sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.nav{display:flex;align-items:center;gap:24px;padding:0 32px;height:64px;border-bottom:1px solid var(--sm);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{flex:none;font:800 22px/1 "Inter Tight","Noto Sans JP";letter-spacing:-.02em;color:var(--ink)}
+.tab{flex:none;padding:7px 12px;border-radius:99px;font-size:14px;font-weight:500;color:var(--gr);white-space:nowrap}.tab.on{background:var(--ink);color:#fff}
+.shows{display:flex;gap:4px;overflow:hidden}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;max-width:1400px;margin:0 auto;padding:36px 32px calc(var(--barh) + 64px)}
+.flag{display:inline-flex;align-items:center;gap:8px;background:var(--g);color:#fff;font:700 14px "Inter Tight","Noto Sans JP";padding:5px 12px 5px 10px}
+.hl{margin:10px 0 6px;font:900 40px/1.4 "Noto Sans JP";color:var(--ink)}
+.hl span{background:var(--g);color:#fff;padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--gr);margin:14px 0 20px}.meta b{color:var(--ink)}
+.toc{display:flex;flex-direction:column;gap:2px;margin:0 0 8px;border-top:2px solid var(--ink);padding-top:12px}.toc button{display:grid;grid-template-columns:56px 1fr;gap:8px;text-align:left;font-size:14px;padding:3px 0}.toc button:hover b{color:var(--g)}.toc i{font-style:normal;color:var(--gr);font-variant-numeric:tabular-nums}.toc .on b{color:var(--g)}
+.chap{display:grid;grid-template-columns:84px 1fr;gap:14px;margin-top:34px;border-top:2px solid var(--ink);padding-top:12px;scroll-margin-top:90px}
+.chap-t{align-self:start;position:sticky;top:80px;font-variant-numeric:tabular-nums;font-weight:700;color:var(--g);text-align:left;font-size:14px;padding-top:6px}
+.chap h4{margin:0;font:800 22px/1.5 "Noto Sans JP";color:var(--ink);cursor:pointer}.chap h4 small{font:500 12px "Inter Tight";color:var(--gr);margin-left:10px}
+.chap.now h4{color:var(--g)}
+.para{padding:12px 0;border-bottom:1px solid var(--sm)}.para p{margin:0;font-size:16px;line-height:2.05;cursor:pointer}
+.para.now{background:#FFFDF0;margin:0 -12px;padding:12px}
+.src{font-size:12px;color:var(--gr);margin-top:4px}
+.popi{display:inline-flex;align-items:center;margin:0 6px 0 0;padding:0 8px;background:var(--g);color:#fff;font:700 12px/1.9 "Inter Tight","Noto Sans JP";vertical-align:2px}.popi::before{content:"⚑ "}
+.side{position:sticky;top:80px;align-self:start;display:flex;flex-direction:column;gap:14px}
+.box{background:#fff;border:1px solid var(--sm);padding:14px 16px}
+.box>.k{font:700 13px "Inter Tight","Noto Sans JP";color:var(--ink);display:flex;justify-content:space-between;margin-bottom:8px}.box>.k span{color:var(--gr);font-weight:500}
+.qc{display:grid;grid-template-columns:1fr auto;padding:5px 0;border-top:1px solid var(--sm);font-size:14px}.qc:first-of-type{border-top:0}.qc b{font-variant-numeric:tabular-nums}
+.how{margin:0;display:grid;grid-template-columns:64px 1fr;gap:8px 12px;font-size:14px}.how dt{font-weight:700;color:var(--g)}.how dd{margin:0}
+.toast{position:fixed;left:50%;bottom:calc(var(--barh) + 16px);transform:translate(-50%,10px);opacity:0;pointer-events:none;transition:.2s;background:var(--ink);color:#fff;padding:9px 18px;font-size:14px;z-index:30}.toast.on{opacity:1;transform:translate(-50%,0)}
+/* バー共通の部品 */
+.pbar{position:fixed;z-index:20;font-variant-numeric:tabular-nums}
+.pbar svg{width:1em;height:1em;fill:currentColor;display:block}
+.pbar .i-pa{display:none}.is-play .i-pl{display:none}.is-play .i-pa{display:block}
+[data-seek]{position:relative;cursor:pointer;touch-action:none}
+[data-ticks] .ct{position:absolute;top:0;bottom:0;width:1px;background:currentColor}
+[data-popis] .pp{position:absolute}
+@media(max-width:1100px){.wrap{grid-template-columns:1fr;gap:28px}.side{position:static}}
+@media(max-width:760px){.nav{padding:0 14px;gap:12px}.shows{display:none}.wrap{padding:20px 14px calc(var(--barh) + 48px)}.hl{font-size:26px}.chap{grid-template-columns:1fr;gap:4px}.chap-t{position:static;padding:0}.chap h4{font-size:19px}.para.now{margin:0 -8px;padding:12px 8px}}
